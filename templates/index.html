@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Encoder/Decoder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Message Cipher Tool</h1>
+        <p class="subtitle">Encode and decode messages with Caesar and Vigenère Ciphers</p>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="encode">Encode</button>
+                <button class="tab-btn" data-tab="decode">Decode</button>
+            </div>
+
+            <!-- Encode Tab -->
+            <div id="encode" class="tab-content active">
+                <div class="form-section">
+                    <label for="encode-cipher">Cipher Type:</label>
+                    <select id="encode-cipher" onchange="updateEncodeOptions()">
+                        <option value="caesar">Caesar Cipher (Known Offset)</option>
+                        <option value="vigenere">Vigenère Cipher</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label for="encode-message">Message (max 160 characters):</label>
+                    <textarea id="encode-message" maxlength="160" placeholder="Enter your message..."></textarea>
+                    <span class="char-count"><span id="encode-count">0</span>/160</span>
+                </div>
+
+                <div id="encode-options">
+                    <div class="form-section">
+                        <label for="encode-offset">Offset (1-25):</label>
+                        <input type="number" id="encode-offset" min="1" max="25" value="3">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="handleEncode()">Encode</button>
+                <div id="encode-result" class="result-section"></div>
+            </div>
+
+            <!-- Decode Tab -->
+            <div id="decode" class="tab-content">
+                <div class="form-section">
+                    <label for="decode-cipher">Cipher Type:</label>
+                    <select id="decode-cipher" onchange="updateDecodeOptions()">
+                        <option value="caesar">Caesar Cipher (Known Offset)</option>
+                        <option value="caesar_bruteforce">Caesar Cipher (Brute Force)</option>
+                        <option value="vigenere">Vigenère Cipher</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label for="decode-message">Message (max 160 characters):</label>
+                    <textarea id="decode-message" maxlength="160" placeholder="Enter your message..."></textarea>
+                    <span class="char-count"><span id="decode-count">0</span>/160</span>
+                </div>
+
+                <div id="decode-options">
+                    <div class="form-section">
+                        <label for="decode-offset">Offset (1-25):</label>
+                        <input type="number" id="decode-offset" min="1" max="25" value="3">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="handleDecode()">Decode</button>
+                <div id="decode-result" class="result-section"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
